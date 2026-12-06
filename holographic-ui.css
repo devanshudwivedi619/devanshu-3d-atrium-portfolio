@@ -1,0 +1,32 @@
+/* Floating holographic HUD layer — decorative, non-interactive, responsive */
+#dd-holo-ui{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;color:#d9faff;font-family:"Geist Mono",ui-monospace,monospace;perspective:1100px;isolation:isolate}
+#dd-holo-ui *{box-sizing:border-box}
+.dd-holo{position:absolute;border:1px solid rgba(95,225,255,.26);background:linear-gradient(135deg,rgba(8,24,35,.34),rgba(8,14,24,.12));box-shadow:0 0 22px rgba(0,205,255,.08),inset 0 0 24px rgba(0,180,255,.045);backdrop-filter:blur(7px) saturate(145%);-webkit-backdrop-filter:blur(7px) saturate(145%);transform-style:preserve-3d}
+.dd-holo:before{content:"";position:absolute;inset:5px;border:1px solid rgba(130,237,255,.09);pointer-events:none}
+.dd-holo:after{content:"";position:absolute;left:8px;right:8px;top:0;height:1px;background:linear-gradient(90deg,transparent,#9bf4ff,transparent);opacity:.7;animation:dd-sweep 5s linear infinite}
+.dd-holo-label{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(173,242,255,.72)}
+.dd-holo-value{font-size:clamp(13px,1.15vw,18px);letter-spacing:.08em;color:#effdff;text-shadow:0 0 12px rgba(89,224,255,.5)}
+.dd-holo-muted{font-size:8px;letter-spacing:.12em;color:rgba(173,221,231,.55)}
+.dd-holo-left{left:clamp(16px,3.4vw,54px);top:34%;width:172px;padding:15px 14px 13px;transform:rotateY(13deg) rotateX(3deg) translateZ(18px);animation:dd-float-left 8s ease-in-out infinite}
+.dd-holo-right{right:clamp(16px,3.4vw,54px);top:45%;width:184px;padding:14px;transform:rotateY(-14deg) rotateX(4deg) translateZ(22px);animation:dd-float-right 9s ease-in-out infinite}
+.dd-holo-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.dd-holo-dot{width:5px;height:5px;border-radius:50%;background:#75efff;box-shadow:0 0 10px #5eeaff}
+.dd-holo-line{height:2px;background:rgba(116,221,241,.13);margin-top:7px;overflow:hidden}
+.dd-holo-line i{display:block;height:100%;width:68%;background:linear-gradient(90deg,rgba(49,183,220,.15),#8cf5ff);box-shadow:0 0 8px #53e6ff;animation:dd-bar 4s ease-in-out infinite alternate}
+.dd-holo-core{position:absolute;right:clamp(205px,19vw,290px);bottom:10%;width:86px;height:86px;transform-style:preserve-3d;animation:dd-core-float 7s ease-in-out infinite;opacity:.58}
+.dd-holo-core:before,.dd-holo-core:after{content:"";position:absolute;inset:7px;border:1px solid rgba(87,224,255,.6);border-radius:50%;box-shadow:0 0 16px rgba(48,208,255,.18),inset 0 0 16px rgba(48,208,255,.12)}
+.dd-holo-core:before{transform:rotateX(68deg) rotateZ(25deg);animation:dd-orbit 12s linear infinite}
+.dd-holo-core:after{transform:rotateY(68deg) rotateZ(-25deg);animation:dd-orbit 15s linear infinite reverse}
+.dd-holo-core span{position:absolute;inset:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8ffff 0,#58e7ff 8%,rgba(20,134,194,.55) 28%,rgba(10,51,82,.1) 70%,transparent 72%);filter:drop-shadow(0 0 12px #54eaff)}
+.dd-holo-cross{position:absolute;left:50%;top:50%;width:1px;height:120%;background:linear-gradient(transparent,rgba(117,236,255,.6),transparent);transform:translate(-50%,-50%)}
+.dd-holo-cross:after{content:"";position:absolute;top:50%;left:-18px;width:36px;height:1px;background:rgba(117,236,255,.7);box-shadow:0 0 8px #59e9ff}
+.dd-holo-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(128,235,255,.025) 4px);opacity:.65;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+@keyframes dd-sweep{0%,70%{transform:translateX(-110%);opacity:0}82%{opacity:.8}100%{transform:translateX(110%);opacity:0}}
+@keyframes dd-float-left{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes dd-float-right{0%,100%{translate:0 0}50%{translate:0 12px}}
+@keyframes dd-core-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:8deg}}
+@keyframes dd-orbit{to{rotate:360deg}}
+@keyframes dd-bar{from{width:32%}to{width:91%}}
+@media(max-width:900px){.dd-holo-left{top:22%;width:145px;left:12px}.dd-holo-right{top:auto;bottom:14%;right:12px;width:150px}.dd-holo-core{right:42%;bottom:8%;scale:.75}}
+@media(max-width:600px){#dd-holo-ui{display:none}}
+@media(prefers-reduced-motion:reduce){#dd-holo-ui *{animation:none!important}}
