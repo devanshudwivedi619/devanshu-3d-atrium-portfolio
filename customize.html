@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Customize the Atrium | Data by Devanshu Dwivedi</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#141419;--line:#303039;--text:#f4f4f5;--muted:#a1a1aa;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#301313 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+main{width:min(920px,92%);margin:56px auto}.eyebrow{color:#f87171;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700}h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:12px 0}p{color:var(--muted)}.panel{background:#141419eF;border:1px solid var(--line);border-radius:20px;padding:26px;margin:24px 0;box-shadow:0 24px 80px #0006}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;color:#d4d4d8;font-size:13px;margin:0 0 6px}input,textarea{width:100%;border:1px solid #3f3f46;background:#09090d;color:white;border-radius:10px;padding:12px;font:inherit}textarea{min-height:90px;resize:vertical}.field{margin-bottom:16px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;background:var(--red);color:white}.btn.secondary{background:#27272a;border:1px solid #52525b}.note{font-size:13px;color:#a1a1aa}.project{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}code{color:#fca5a5}@media(max-width:640px){main{margin:32px auto}.grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Open template builder</div>
+<h1>Make this portfolio yours.</h1>
+<p>Start from the 3D Atrium portfolio, enter your own details, and download a ready-to-edit configuration file. No information is sent to a server.</p>
+<div class="panel">
+<form id="builder">
+<div class="grid">
+<div class="field"><label for="name">Your name</label><input id="name" value="Your Name" required></div>
+<div class="field"><label for="role">Professional title</label><input id="role" value="Data Analyst" required></div>
+<div class="field"><label for="location">Location</label><input id="location" value="Your City, Country"></div>
+<div class="field"><label for="email">Contact email</label><input id="email" type="email" placeholder="you@example.com"></div>
+</div>
+<div class="field"><label for="headline">Headline</label><input id="headline" value="Turning data into meaningful insights."></div>
+<div class="field"><label for="intro">Short introduction</label><textarea id="intro">I use data analysis and visualization to communicate useful business insights.</textarea></div>
+<h2>Featured projects</h2>
+<div id="projects"></div>
+<div class="actions"><button class="btn" type="submit">Download portfolio.config.json</button><a class="btn secondary" href="https://github.com/devanshudwivedi619/devanshu-3d-atrium-portfolio/generate">Use GitHub Template</a><a class="btn secondary" href="./index.html">Back to portfolio</a></div>
+<p class="note">The downloaded file is a starter config. Replace project descriptions, URLs, links and media with your own work. Keep the four template slot IDs unchanged: btq, shield-tower, bynar and map.</p>
+</form></div>
+<p class="note">Template credits: original 3D atrium design and WebGL assets by Brice Deguigne. This customization page is an additional utility, not a claim of original ownership of the 3D scene.</p>
+</main>
+<script>
+const slots=["btq","shield-tower","bynar","map"];
+const host=document.getElementById("projects");
+slots.forEach((slot,i)=>{const wrap=document.createElement("section");wrap.className="project";wrap.innerHTML='<h3>Project '+(i+1)+'</h3><div class="grid"><div class="field"><label>Project title</label><input data-key="title" value="Project '+(i+1)+'"></div><div class="field"><label>Project type</label><input data-key="kind" value="Data Analysis"></div><div class="field"><label>GitHub / live URL</label><input data-key="url" placeholder="https://github.com/username/project"></div><div class="field"><label>Role</label><input data-key="role" value="Analyst"></div></div><div class="field"><label>Project summary</label><textarea data-key="desc">Briefly explain the problem, tools and analysis.</textarea></div>';host.appendChild(wrap)});
+document.getElementById("builder").addEventListener("submit",e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const projects=[...host.children].map((el,i)=>{const get=k=>el.querySelector('[data-key="'+k+'"]').value.trim();return {slot:slots[i],title:get("title"),kind:get("kind"),headline:get("title"),desc:get("desc"),role:get("role"),tags:[],captions:["Overview","Details"],url:get("url")}});const config={identity:{name:val("name"),roleTitle:val("role"),domain:"your-domain.example",location:val("location"),timezone:"Asia/Kolkata"},about:{headline:val("headline"),intro:val("intro"),bio:[val("intro")],availability:"Open to opportunities",contactLabel:"Email",contactValue:val("email"),links:[],scope:[],blocks:[]},projects};const blob=new Blob([JSON.stringify(config,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="portfolio.config.json";a.click();URL.revokeObjectURL(url)});
+</script></body></html>

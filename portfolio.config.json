@@ -1,6 +1,6 @@
 {
   "identity": {
-    "name": "Devanshu Dwivedi",
+    "name": "Data by Devanshu Dwivedi",
     "roleTitle": "Data Analyst",
     "domain": "devanshudwivedi619.github.io",
     "location": "Satna, Madhya Pradesh, India",
@@ -24,6 +24,22 @@
       [
         "LinkedIn",
         "https://www.linkedin.com/in/devanshu-dwivedi-403783371/"
+      ],
+      [
+        "Resume PDF",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/Devanshu_Dwivedi_Junior_Data_Analyst.pdf"
+      ],
+      [
+        "GyanBox Experience Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/gyanbox-experience-certificate.webp"
+      ],
+      [
+        "iStudio Internship Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/istudio-certificate.webp"
+      ],
+      [
+        "Projects & Screenshots",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/projects.html"
       ]
     ],
     "scope": [
@@ -71,6 +87,21 @@
           "Data Analytics Internship — iStudio (Jun–Oct 2025)",
           "Experience Certificate — GyanBox Digital (Dec 2025–Jul 2026)"
         ]
+      ],
+      [
+        "Documents",
+        [
+          "Download Resume PDF",
+          "View GyanBox Experience Certificate",
+          "View iStudio Internship Certificate"
+        ]
+      ],
+      [
+        "Portfolio",
+        [
+          "Data by Devanshu Dwivedi",
+          "Turning Data into Meaningful Insights"
+        ]
       ]
     ]
   },
@@ -78,47 +109,47 @@
     {
       "slot": "btq",
       "title": "Employee Workforce & Payroll Analytics",
-      "kind": "SQL Analysis",
-      "headline": "Explore workforce distribution and payroll patterns with MySQL.",
-      "desc": "Analyzed employee and department data using SQL. Used joins, GROUP BY, subqueries and aggregate functions to report department-wise workforce distribution and salary trends.",
+      "kind": "MySQL SQL Project",
+      "headline": "Explore employee, department and payroll patterns with SQL.",
+      "desc": "Worked with employee and department data using MySQL queries, JOINs, GROUP BY, aggregate functions and subqueries to answer workforce and salary-related questions.",
       "role": "SQL Analyst",
       "tags": [
         "MySQL",
         "SQL",
         "JOINs",
-        "Aggregations"
+        "GROUP BY"
       ],
       "captions": [
-        "Workforce",
-        "Payroll"
+        "Workforce Analysis",
+        "Payroll Queries"
       ],
       "url": "https://github.com/devanshudwivedi619/SQL-Employee-Data-Analysis"
     },
     {
       "slot": "shield-tower",
-      "title": "Superstore Sales & Profit Dashboard",
+      "title": "Sales & Customer Analytics Dashboard",
       "kind": "Power BI Dashboard",
-      "headline": "A single interactive view of retail sales and profitability.",
-      "desc": "Prepared retail data in Excel and Power Query, then built a Power BI dashboard with KPI cards and visuals to analyze sales, profit, customer segments, order priority and regional performance across 9,426 orders from 2010–2013.",
+      "headline": "Understand sales performance and customer-facing business metrics.",
+      "desc": "Built a Power BI dashboard to review sales, profit, orders, payment methods, order status, sales channels, state performance and product/category trends.",
       "role": "Data Analyst",
       "tags": [
         "Power BI",
         "Excel",
         "DAX",
-        "Power Query"
+        "Data Visualization"
       ],
       "captions": [
-        "Sales KPIs",
-        "Profit Insights"
+        "Sales Overview",
+        "Customer Insights"
       ],
-      "url": "https://github.com/devanshudwivedi619/Superstore-Sales-Profit-Insights-Dashboard-"
+      "url": "https://github.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard"
     },
     {
       "slot": "bynar",
       "title": "Hotel Booking Demand Analysis",
       "kind": "Python EDA",
-      "headline": "Understand hotel booking patterns and cancellation behaviour.",
-      "desc": "Cleaned and analyzed hotel booking data with Python, Pandas, NumPy, Matplotlib and Seaborn. Explored booking distribution, cancellation patterns, monthly arrivals, ADR, market segments and stay duration.",
+      "headline": "Explore booking demand, seasonality and cancellation behaviour.",
+      "desc": "Analyzed hotel booking data using Python and notebook-based exploratory analysis. Investigated booking patterns, cancellations, monthly arrivals, ADR, market segments and stay duration.",
       "role": "Data Analyst",
       "tags": [
         "Python",
@@ -136,13 +167,13 @@
       "slot": "map",
       "title": "Business Intelligence Sales Dashboard",
       "kind": "Excel Dashboard",
-      "headline": "Track sales, category performance and regional trends in Excel.",
-      "desc": "Created an interactive Excel BI dashboard for 2018–2021 sales data, combining KPIs, pivot tables, pivot charts and slicers to explore category-wise sales, regional performance, shipping costs and order sources.",
+      "headline": "Track sales performance and business trends through Excel reporting.",
+      "desc": "Created an Excel BI dashboard using sales data, KPI summaries, pivot tables, pivot charts and slicers to explore category and regional performance.",
       "role": "Dashboard Developer",
       "tags": [
-        "Advanced Excel",
+        "Excel",
         "Pivot Tables",
-        "Slicers",
+        "Pivot Charts",
         "KPI Reporting"
       ],
       "captions": [

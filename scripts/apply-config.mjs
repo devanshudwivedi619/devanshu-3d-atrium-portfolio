@@ -108,10 +108,8 @@ const aboutObj = {
 };
 
 aboutJs = replaceBalanced(aboutJs, "var h={", JSON.stringify(aboutObj));
-const label = cfg.about.contactLabel || "Email";
-aboutJs = aboutJs
-  .replace(/(?:`GitHub`|"GitHub"|`Email`|"Email")/g, JSON.stringify(label))
-  .replace(/(?:`GITHUB`|"GITHUB"|`EMAIL`|"EMAIL")/g, JSON.stringify(label.toUpperCase()));
+// Keep configured social and document link labels intact.
+
 
 fs.writeFileSync(aboutJsPath, aboutJs);
 console.log("updated", path.basename(aboutJsPath));
@@ -121,8 +119,26 @@ let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/<title>[^<]*<\/title>/, `<title>${cfg.identity.name} — ${cfg.identity.roleTitle}</title>`);
 html = html.replace(/<meta name="robots" content="noindex,nofollow">\s*/g, "");
 html = html.replace(/<div style="position:fixed;left:50%;bottom:4px;.*?PRIVATE STUDY COPY.*?<\/div>\s*/gs, "");
+html = html.replace(/(href|src)=("|')\/(favicon|apple-touch-icon|assets|fonts)\//g, '$1=$2./$3/');
+html = html.replace(/(href|src)=("|')\/(favicon|apple-touch-icon)([^"']*)/g, '$1=$2./$3$4');
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
-console.log("updated index.html");
+console.log("updated index.html with relative GitHub Pages asset paths");
+
+// GitHub Pages project sites are served below /<repository>/, so bundled
+// root-absolute model and asset URLs must be relative to the deployed site.
+const scenePath = findAsset("Scene-");
+let sceneJs = fs.readFileSync(scenePath, "utf8");
+sceneJs = sceneJs.replaceAll("/models/", "./models/").replaceAll("/assets/", "./assets/").replaceAll("/projects/", "./projects/");
+fs.writeFileSync(scenePath, sceneJs);
+console.log("updated", path.basename(scenePath), "with relative asset paths");
+
+const cssDir = path.join(ROOT, "assets");
+for (const file of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css"))) {
+  const cssPath = path.join(cssDir, file);
+  const css = fs.readFileSync(cssPath, "utf8").replace(/url\((["']?)\//g, "url($1./");
+  fs.writeFileSync(cssPath, css);
+}
+console.log("updated CSS asset paths");
 
 // 4. Update favicon.svg & projects/Bynar logo.svg
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 88 88"><title>${cfg.identity.domain}</title><style>path{fill:#0c0b0d}@media (prefers-color-scheme:dark){path{fill:#d8d1cc}}</style><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg>\n`;
@@ -132,7 +148,7 @@ fs.writeFileSync(path.join(ROOT, "projects/Bynar logo.svg"), bynarLogoSvg);
 console.log("updated favicon.svg & projects/Bynar logo.svg");
 
 // 5. Update sitemap.xml & robots.txt
-const origin = `https://${cfg.identity.domain}`;
+const origin = `https://${cfg.identity.domain}/devanshu-3d-atrium-portfolio`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${origin}/</loc></url>
