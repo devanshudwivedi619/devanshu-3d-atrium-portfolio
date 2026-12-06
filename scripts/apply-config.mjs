@@ -128,29 +128,34 @@ console.log("updated index.html with relative GitHub Pages asset paths");
 // root-absolute model and asset URLs must be relative to the deployed site.
 const scenePath = findAsset("Scene-");
 let sceneJs = fs.readFileSync(scenePath, "utf8");
+// These bundles are served from /assets/. Normalize paths on every run so the
+// configuration workflow remains idempotent after GitHub Pages rewrites.
 sceneJs = sceneJs
-  .replaceAll("/models/", "../models/")
-  .replaceAll("`./models/atrium/`", "`../models/atrium/`")
-  .replaceAll("/assets/", "./")
-  .replaceAll("`./assets/Atrium.ltc-", "`./Atrium.ltc-")
-  .replaceAll("/projects/", "../projects/");
+  .replace(/\\.{1,}\\/models\\//g, "../models/")
+  .replace(/(?<!\\.)\\/models\\//g, "../models/")
+  .replace(/\\.{1,}\\/Atrium\\.ltc-/g, "./Atrium.ltc-")
+  .replace(/\\/assets\\//g, "./")
+  .replace(/\\/projects\\//g, "../projects/");
 fs.writeFileSync(scenePath, sceneJs);
-console.log("updated", path.basename(scenePath), "with module-relative model and asset paths");
+console.log("updated", path.basename(scenePath), "with stable module-relative paths");
 
-// The project showcase module is served from /assets/, so media paths resolve one directory up.
 const shellPath = findAsset("Project.shell-");
 let shellJs = fs.readFileSync(shellPath, "utf8");
-shellJs = shellJs.replaceAll("`/media/", "`../media/");
+shellJs = shellJs
+  .replace(/\\.{1,}\\/media\\//g, "../media/")
+  .replace(/(?<!\\.)\\/media\\//g, "../media/");
 fs.writeFileSync(shellPath, shellJs);
-console.log("updated", path.basename(shellPath), "with module-relative media paths");
+console.log("updated", path.basename(shellPath), "with stable module-relative media paths");
 
 const cssDir = path.join(ROOT, "assets");
 for (const file of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css"))) {
   const cssPath = path.join(cssDir, file);
-  const css = fs.readFileSync(cssPath, "utf8").replace(/url\((["']?)\//g, "url($1./");
+  const css = fs.readFileSync(cssPath, "utf8")
+    .replace(/url\\((["']?)\\.?\\/fonts\\//g, "url($1../fonts/")
+    .replace(/url\\((["']?)\\/(.*?)\\1\\)/g, "url($1../$2$1)");
   fs.writeFileSync(cssPath, css);
 }
-console.log("updated CSS asset paths");
+console.log("updated CSS font paths for GitHub Pages");
 
 // 4. Update favicon.svg & projects/Bynar logo.svg
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 88 88"><title>${cfg.identity.domain}</title><style>path{fill:#0c0b0d}@media (prefers-color-scheme:dark){path{fill:#d8d1cc}}</style><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg>\n`;
