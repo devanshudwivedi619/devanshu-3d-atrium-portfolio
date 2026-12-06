@@ -108,10 +108,8 @@ const aboutObj = {
 };
 
 aboutJs = replaceBalanced(aboutJs, "var h={", JSON.stringify(aboutObj));
-const label = cfg.about.contactLabel || "Email";
-aboutJs = aboutJs
-  .replace(/(?:`GitHub`|"GitHub"|`Email`|"Email")/g, JSON.stringify(label))
-  .replace(/(?:`GITHUB`|"GITHUB"|`EMAIL`|"EMAIL")/g, JSON.stringify(label.toUpperCase()));
+// Keep configured social and document link labels intact.
+
 
 fs.writeFileSync(aboutJsPath, aboutJs);
 console.log("updated", path.basename(aboutJsPath));
@@ -150,7 +148,7 @@ fs.writeFileSync(path.join(ROOT, "projects/Bynar logo.svg"), bynarLogoSvg);
 console.log("updated favicon.svg & projects/Bynar logo.svg");
 
 // 5. Update sitemap.xml & robots.txt
-const origin = `https://${cfg.identity.domain}`;
+const origin = `https://${cfg.identity.domain}/devanshu-3d-atrium-portfolio`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${origin}/</loc></url>
