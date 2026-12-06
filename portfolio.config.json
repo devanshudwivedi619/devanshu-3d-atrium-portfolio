@@ -1,6 +1,6 @@
 {
   "identity": {
-    "name": "Devanshu Dwivedi",
+    "name": "Data by Devanshu Dwivedi",
     "roleTitle": "Data Analyst",
     "domain": "devanshudwivedi619.github.io",
     "location": "Satna, Madhya Pradesh, India",
@@ -24,6 +24,22 @@
       [
         "LinkedIn",
         "https://www.linkedin.com/in/devanshu-dwivedi-403783371/"
+      ],
+      [
+        "Resume PDF",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/Devanshu_Dwivedi_Junior_Data_Analyst.pdf"
+      ],
+      [
+        "GyanBox Experience Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/gyanbox-experience-certificate.webp"
+      ],
+      [
+        "iStudio Internship Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/istudio-certificate.webp"
+      ],
+      [
+        "Customize this Template",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/customize.html"
       ]
     ],
     "scope": [
@@ -70,6 +86,21 @@
         [
           "Data Analytics Internship — iStudio (Jun–Oct 2025)",
           "Experience Certificate — GyanBox Digital (Dec 2025–Jul 2026)"
+        ]
+      ],
+      [
+        "Documents",
+        [
+          "Download Resume PDF",
+          "View GyanBox Experience Certificate",
+          "View iStudio Internship Certificate"
+        ]
+      ],
+      [
+        "Portfolio",
+        [
+          "Data by Devanshu Dwivedi",
+          "Turning Data into Meaningful Insights"
         ]
       ]
     ]
