@@ -2,7 +2,7 @@
   "identity": {
     "name": "Devanshu Dwivedi",
     "roleTitle": "Data Analyst",
-    "domain": "Data by Devanshu Dwivedi",
+    "domain": "devanshudwivedi619.github.io",
     "location": "Satna, Madhya Pradesh, India",
     "timezone": "Asia/Kolkata"
   },
@@ -24,6 +24,10 @@
       [
         "LinkedIn",
         "https://www.linkedin.com/in/devanshu-dwivedi-403783371/"
+      ],
+      [
+        "Resume",
+        "/Devanshu_Dwivedi_Junior_Data_Analyst.pdf"
       ]
     ],
     "scope": [
@@ -56,6 +60,20 @@
         [
           "GyanBox Digital",
           "Internship Studio (iStudio)"
+        ]
+      ],
+      [
+        "Education",
+        [
+          "B.Tech Computer Science — VITS, Satna (2020–2024)",
+          "CGPA: 7.06"
+        ]
+      ],
+      [
+        "Certifications",
+        [
+          "Data Analytics Internship — iStudio (Jun–Oct 2025)",
+          "Experience Certificate — GyanBox Digital (Dec 2025–Jul 2026)"
         ]
       ]
     ]
