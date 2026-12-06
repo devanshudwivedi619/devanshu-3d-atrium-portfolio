@@ -24,6 +24,18 @@
       [
         "LinkedIn",
         "https://www.linkedin.com/in/devanshu-dwivedi-403783371/"
+      ],
+      [
+        "Resume",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/Devanshu_Dwivedi_Junior_Data_Analyst.pdf"
+      ],
+      [
+        "GyanBox Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/gyanbox-experience-certificate.webp"
+      ],
+      [
+        "iStudio Certificate",
+        "https://devanshudwivedi619.github.io/devanshu-3d-atrium-portfolio/istudio-certificate.webp"
       ]
     ],
     "scope": [
@@ -66,10 +78,11 @@
         ]
       ],
       [
-        "Certifications",
+        "Credentials",
         [
-          "Data Analytics Internship — iStudio (Jun–Oct 2025)",
-          "Experience Certificate — GyanBox Digital (Dec 2025–Jul 2026)"
+          "Resume available to download",
+          "GyanBox Digital — Experience Certificate",
+          "iStudio — Internship Certificate"
         ]
       ]
     ]
@@ -96,22 +109,22 @@
     },
     {
       "slot": "shield-tower",
-      "title": "Superstore Sales & Profit Dashboard",
+      "title": "Sales & Customer Analytics Dashboard",
       "kind": "Power BI Dashboard",
-      "headline": "A single interactive view of retail sales and profitability.",
-      "desc": "Prepared retail data in Excel and Power Query, then built a Power BI dashboard with KPI cards and visuals to analyze sales, profit, customer segments, order priority and regional performance across 9,426 orders from 2010–2013.",
+      "headline": "Explore sales performance and customer behaviour through interactive reporting.",
+      "desc": "An interactive Power BI dashboard focused on sales and customer analytics, using data transformation, KPI reporting and visual analysis to make business performance easier to understand.",
       "role": "Data Analyst",
       "tags": [
         "Power BI",
-        "Excel",
-        "DAX",
-        "Power Query"
+        "Data Analysis",
+        "KPI Reporting",
+        "Visualization"
       ],
       "captions": [
-        "Sales KPIs",
-        "Profit Insights"
+        "Sales Performance",
+        "Customer Insights"
       ],
-      "url": "https://github.com/devanshudwivedi619/Superstore-Sales-Profit-Insights-Dashboard-"
+      "url": "https://github.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard"
     },
     {
       "slot": "bynar",
