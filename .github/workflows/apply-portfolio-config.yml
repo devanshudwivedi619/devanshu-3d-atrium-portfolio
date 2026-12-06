@@ -1,0 +1,34 @@
+name: Apply portfolio configuration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "portfolio.config.json"
+      - "scripts/apply-config.mjs"
+      - ".github/workflows/apply-portfolio-config.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  personalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply portfolio configuration
+        run: node scripts/apply-config.mjs
+      - name: Commit generated portfolio files
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html assets favicon.svg projects/Bynar\ logo.svg sitemap.xml robots.txt
+            git commit -m "Apply personalized portfolio configuration"
+            git push
+          fi
