@@ -54,7 +54,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp -R index.html customize.html projects.html assets models projects media fonts favicon.svg apple-touch-icon.png Devanshu_Dwivedi_Junior_Data_Analyst.pdf gyanbox-experience-certificate.webp istudio-certificate.webp robots.txt sitemap.xml _site/
+          cp -R index.html customize.html projects.html project-details.html assets models projects media fonts favicon.svg apple-touch-icon.png Devanshu_Dwivedi_Junior_Data_Analyst.pdf gyanbox-experience-certificate.webp istudio-certificate.webp robots.txt sitemap.xml _site/
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
