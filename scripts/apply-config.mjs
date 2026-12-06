@@ -108,10 +108,8 @@ const aboutObj = {
 };
 
 aboutJs = replaceBalanced(aboutJs, "var h={", JSON.stringify(aboutObj));
-const label = cfg.about.contactLabel || "Email";
-aboutJs = aboutJs
-  .replace(/(?:`GitHub`|"GitHub"|`Email`|"Email")/g, JSON.stringify(label))
-  .replace(/(?:`GITHUB`|"GITHUB"|`EMAIL`|"EMAIL")/g, JSON.stringify(label.toUpperCase()));
+// Preserve configured link labels (GitHub, LinkedIn, Resume and certificates).
+// The contact email label is rendered separately by the About component.
 
 fs.writeFileSync(aboutJsPath, aboutJs);
 console.log("updated", path.basename(aboutJsPath));
