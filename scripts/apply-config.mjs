@@ -137,7 +137,7 @@ console.log("updated", path.basename(scenePath), "with relative asset paths");
 const cssDir = path.join(ROOT, "assets");
 for (const file of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css"))) {
   const cssPath = path.join(cssDir, file);
-  const css = fs.readFileSync(cssPath, "utf8").replace(/url\\((['"]?)\\//g, "url($1./");
+  const css = fs.readFileSync(cssPath, "utf8").replace(/url\((["']?)\//g, "url($1./");
   fs.writeFileSync(cssPath, css);
 }
 console.log("updated CSS asset paths");
